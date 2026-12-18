@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-182034-2511-TwoStepWalkRegionEqualsExactCoverHull",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "619479b06caa7a1ef15f0f49204da080043dd657ef5c881212a6a19ea2221c13",
+      "source": {
+        "revision": "0474ef5422604b728b556fa6934fb12ee6fdadf8",
+        "path": "README.md",
+        "sha256": "4f0dddbc4aa0198132dac967f8f4855bec52cbf1045736466a24ebdf093f2e94",
+        "authors": [
+          "Kada Williams"
+        ],
+        "locator": "On Two Questions of Gray and Johnson, Section 5, Question 6, page 10",
+        "prior_credit": "Williams proposed Question 6 and Theorem 5 already excludes an independent exact three-cover in dimension four. Gray and Johnson proved the covering-based inclusion. Trureturing formalized the obstruction and the balanced coloring and separation that disprove the equality. Williams 提出第六问，并在定理五中已排除四维独立恰三覆盖。Gray 与 Johnson 证明覆盖生成的包含关系。Trureturing 将此限制与四维平衡染色及分离论证一同形式化，否证了等式。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix an integer $m\\ge 2$. For every even integer $n\\ge 4$, let $T_n^m$ be the discrete torus with vertex set $(\\mathbb Z/n\\mathbb Z)^m$. Two vertices are adjacent when they agree in all but one coordinate and differ by $+1$ or $-1$ modulo $n$ in that coordinate. Each vertex has $2m$ distinct neighbours.\n\nA balanced red-blue colouring is a partition of the vertices into sets $R$ and $B$ of equal size. For $C\\in\\{R,B\\}$, start at a vertex chosen uniformly from $C$. At each of two steps, choose uniformly among the neighbours of the current vertex. Let $P_2(C)$ be the probability that both steps land in $C$. Returning to the starting vertex is allowed. The ordered pair is $(P_2(R),P_2(B))$.\n\nLet $\\mathcal T^m$ be the family of tori with the indicated side lengths. Define $\\mathcal P(\\mathcal T^m)\\subseteq\\mathbb R^2$ by putting $(x,y)$ in it exactly when, for every $\\varepsilon>0$, some such $n$ and some balanced colouring of $T_n^m$ satisfy\n$$\n|P_2(R)-x|<\\varepsilon,\\qquad |P_2(B)-y|<\\varepsilon.\n$$\n\nThe grid $\\mathbb Z^m$ has an edge between two vertices when they agree in all but one coordinate and differ by $1$ in absolute value in that coordinate. A subset $S\\subseteq\\mathbb Z^m$ is an independent exact $r$-cover if no two vertices of $S$ are adjacent and every vertex outside $S$ has exactly $r$ neighbours in $S$. Let $A_m$ consist of all integers $0\\le r\\le 2m$ for which such a subset exists, and put $t_{m,r}=1-r/(2m)$. The symmetric convex hull $\\operatorname{SymConv}(E)$ of $E\\subseteq\\mathbb R^2$ is the real convex hull of $E$ together with all points obtained from $E$ by interchanging the coordinates.\n\nIs it true that for every integer $m\\ge 2$,\n$$\n\\mathcal P(\\mathcal T^m)=\n\\operatorname{SymConv}\\{(t_{m,r},t_{m,r}^{\\,2})\\mid r\\in A_m\\}?\n$$",
+          "title": "Williams’s Question on Two-Step Walks on Discrete Tori",
+          "value": "The formal statement fixes the meaning of the torus probability region and quantifies the proposed equality over every dimension from two onward. The fixed upstream certificate can then address the full question with a four-dimensional counterexample."
+        },
+        "zh": {
+          "statement": "固定整数 $m\\ge 2$。对每个偶整数 $n\\ge 4$，令 $T_n^m$ 为顶点集 $(\\mathbb Z/n\\mathbb Z)^m$ 上的离散环面。两个顶点相邻，当且仅当它们只有一个坐标不同，且该坐标的差模 $n$ 等于 $+1$ 或 $-1$。每个顶点有 $2m$ 个不同的邻点。\n\n平衡红蓝染色是把顶点划分为等大的红色集合 $R$ 和蓝色集合 $B$。对 $C\\in\\{R,B\\}$，从 $C$ 中均匀选取起点，随后走两步，每一步都从当前顶点的邻点中均匀选取下一点。记两步到达的顶点都在 $C$ 中的概率为 $P_2(C)$。允许回到起点。按先红后蓝的次序记录概率对 $(P_2(R),P_2(B))$。\n\n令 $\\mathcal T^m$ 为上述边长的环面族。定义 $\\mathcal P(\\mathcal T^m)\\subseteq\\mathbb R^2$ 如下。点 $(x,y)$ 属于该集合，当且仅当对每个 $\\varepsilon>0$，都存在一个上述边长 $n$ 和 $T_n^m$ 的一种平衡染色，使得\n$$\n|P_2(R)-x|<\\varepsilon,\\qquad |P_2(B)-y|<\\varepsilon.\n$$\n\n在整数网格 $\\mathbb Z^m$ 中，两个顶点相邻，当且仅当它们只有一个坐标不同，且该坐标差的绝对值为 $1$。如果 $S\\subseteq\\mathbb Z^m$ 内任意两个顶点都不相邻，且 $S$ 外每个顶点恰有 $r$ 个邻点在 $S$ 内，就称 $S$ 为独立恰 $r$-覆盖。令 $A_m$ 包含所有使这类集合存在的整数 $0\\le r\\le 2m$，并令 $t_{m,r}=1-r/(2m)$。对 $E\\subseteq\\mathbb R^2$，其对称凸包 $\\operatorname{SymConv}(E)$ 是把 $E$ 及其中各点交换两个坐标所得的点一并取实凸包。\n\n是否对每个整数 $m\\ge 2$ 都有\n$$\n\\mathcal P(\\mathcal T^m)=\n\\operatorname{SymConv}\\{(t_{m,r},t_{m,r}^{\\,2})\\mid r\\in A_m\\}?\n$$",
+          "title": "威廉斯关于离散环面两步随机游走的问题",
+          "value": "形式化题面明确了环面概率区域的含义，并将所提等式量化到每个不小于二维的维数。固定上游证书由此用四维反例否证整道题的命题。"
+        }
+      }
+    }
+  }
 }
