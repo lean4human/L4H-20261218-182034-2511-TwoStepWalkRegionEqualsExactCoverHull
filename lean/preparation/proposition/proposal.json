@@ -1,0 +1,135 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every integer $m\\ge 2$,",
+      "id": "dimensions",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    WilliamsTorusQuestionSixTarget.grayJohnson m =\n      convexHull ℝ (WilliamsTorusQuestionSixTarget.generators m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix an integer $m\\ge 2$. For every even integer $n\\ge 4$, let $T_n^m$ be the discrete torus with vertex set $(\\mathbb Z/n\\mathbb Z)^m$. Two vertices are adjacent when they agree in all but one coordinate and differ by $+1$ or $-1$ modulo $n$ in that coordinate. Each vertex has $2m$ distinct neighbours.",
+      "id": "torus",
+      "lean_fragment": "private abbrev WilliamsTorusQuestionSixTarget.Torus (m n : ℕ) := Fin m → ZMod n\nprivate abbrev WilliamsTorusQuestionSixTarget.Direction (m : ℕ) := Fin m × Bool\n\n-- Each of the 2m directions selects one neighbor on a torus of side at least four.\nprivate def WilliamsTorusQuestionSixTarget.move {m n : ℕ} (d : WilliamsTorusQuestionSixTarget.Direction m) (j : Fin m) : ZMod n :=\n  if j = d.1 then (if d.2 then 1 else -1) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A balanced red-blue colouring is a partition of the vertices into sets $R$ and $B$ of equal size.",
+      "id": "balance",
+      "lean_fragment": "private def WilliamsTorusQuestionSixTarget.balanced {m n : ℕ} [NeZero n] (color : WilliamsTorusQuestionSixTarget.Torus m n → Bool) : Prop :=\n  WilliamsTorusQuestionSixTarget.population color true = WilliamsTorusQuestionSixTarget.population color false",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $C\\in\\{R,B\\}$, start at a vertex chosen uniformly from $C$. At each of two steps, choose uniformly among the neighbours of the current vertex. Let $P_2(C)$ be the probability that both steps land in $C$. Returning to the starting vertex is allowed. The ordered pair is $(P_2(R),P_2(B))$.",
+      "id": "two-step-walk",
+      "lean_fragment": "private def WilliamsTorusQuestionSixTarget.walkCount {V D : Type*} [Fintype V] [Fintype D] [Add V] (moves : D → V)\n    (color : V → Bool) (b : Bool) : ℕ :=\n  ∑ v, ∑ i, ∑ j, WilliamsTorusQuestionSixTarget.indicator b (color v) * WilliamsTorusQuestionSixTarget.indicator b (color (v + moves i)) *\n    WilliamsTorusQuestionSixTarget.indicator b (color (v + moves i + moves j))\n\n\nprivate abbrev WilliamsTorusQuestionSixTarget.Torus (m n : ℕ) := Fin m → ZMod n\nprivate abbrev WilliamsTorusQuestionSixTarget.Direction (m : ℕ) := Fin m × Bool\n\n-- Each of the 2m directions selects one neighbor on a torus of side at least four.\nprivate def WilliamsTorusQuestionSixTarget.move {m n : ℕ} (d : WilliamsTorusQuestionSixTarget.Direction m) (j : Fin m) : ZMod n :=\n  if j = d.1 then (if d.2 then 1 else -1) else 0\n\nprivate noncomputable def WilliamsTorusQuestionSixTarget.survival {m n : ℕ} [NeZero n] (color : WilliamsTorusQuestionSixTarget.Torus m n → Bool)\n    (b : Bool) : ℝ :=\n  (WilliamsTorusQuestionSixTarget.walkCount (WilliamsTorusQuestionSixTarget.move (m := m) (n := n)) color b : ℝ) /\n    ((2 * (m : ℝ)) ^ 2 * (WilliamsTorusQuestionSixTarget.population color b : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal T^m$ be the family of tori with the indicated side lengths. Define $\\mathcal P(\\mathcal T^m)\\subseteq\\mathbb R^2$ by putting $(x,y)$ in it exactly when, for every $\\varepsilon>0$, some such $n$ and some balanced colouring of $T_n^m$ satisfy\n$$\n|P_2(R)-x|<\\varepsilon,\\qquad |P_2(B)-y|<\\varepsilon.\n$$",
+      "id": "approximation",
+      "lean_fragment": "-- Gray–Johnson's criterion uses coordinatewise approximation by balanced colorings.\nprivate def WilliamsTorusQuestionSixTarget.grayJohnson (m : ℕ) : Set (ℝ × ℝ) :=\n  {p | ∀ ε : ℝ, 0 < ε →\n    ∃ (n : ℕ) (_ : 4 ≤ n) (_ : 2 ∣ n) (hn : NeZero n)\n        (color : WilliamsTorusQuestionSixTarget.Torus m n → Bool),\n      @WilliamsTorusQuestionSixTarget.balanced m n hn color ∧\n      |@WilliamsTorusQuestionSixTarget.survival m n hn color true - p.1| < ε ∧\n      |@WilliamsTorusQuestionSixTarget.survival m n hn color false - p.2| < ε}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The approximation criterion is equivalent to requiring the approximations at arbitrarily large even side lengths. Repeating a colouring along the quotient map from any positive multiple of its side length preserves the colour balance and both walk probabilities.",
+      "id": "large-side-lengths",
+      "lean_fragment": "private def WilliamsTorusQuestionSixTarget.grayJohnson (m : ℕ) : Set (ℝ × ℝ) :=\n  {p | ∀ ε : ℝ, 0 < ε →\n    ∃ (n : ℕ) (_ : 4 ≤ n) (_ : 2 ∣ n) (hn : NeZero n)\n        (color : WilliamsTorusQuestionSixTarget.Torus m n → Bool),\n      @WilliamsTorusQuestionSixTarget.balanced m n hn color ∧\n      |@WilliamsTorusQuestionSixTarget.survival m n hn color true - p.1| < ε ∧\n      |@WilliamsTorusQuestionSixTarget.survival m n hn color false - p.2| < ε}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The grid $\\mathbb Z^m$ has an edge between two vertices when they agree in all but one coordinate and differ by $1$ in absolute value in that coordinate. A subset $S\\subseteq\\mathbb Z^m$ is an independent exact $r$-cover if no two vertices of $S$ are adjacent and every vertex outside $S$ has exactly $r$ neighbours in $S$.",
+      "id": "grid-cover",
+      "lean_fragment": "/-- Coordinate changes by one, with every other coordinate fixed. -/\nprivate def WilliamsTorusQuestionSixTarget.gridAdjacent {m : ℕ} (x y : Fin m → ℤ) : Prop :=\n  ∃ i : Fin m, (y i = x i + 1 ∨ y i = x i - 1) ∧ ∀ j ≠ i, y j = x j\n\nprivate def WilliamsTorusQuestionSixTarget.independentExactCover (m r : ℕ) (C : Set (Fin m → ℤ)) : Prop :=\n  (∀ ⦃x y : Fin m → ℤ⦄, x ∈ C → y ∈ C → ¬ WilliamsTorusQuestionSixTarget.gridAdjacent x y) ∧\n  (∀ x ∉ C, Nat.card {y : Fin m → ℤ // WilliamsTorusQuestionSixTarget.gridAdjacent x y ∧ y ∈ C} = r)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_m$ consist of all integers $0\\le r\\le 2m$ for which such a subset exists",
+      "id": "multiplicities",
+      "lean_fragment": "private def WilliamsTorusQuestionSixTarget.allowed (m r : ℕ) : Prop :=\n  r ≤ 2 * m ∧ ∃ C, WilliamsTorusQuestionSixTarget.independentExactCover m r C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "put $t_{m,r}=1-r/(2m)$. The symmetric convex hull $\\operatorname{SymConv}(E)$ of $E\\subseteq\\mathbb R^2$ is the real convex hull of $E$ together with all points obtained from $E$ by interchanging the coordinates.",
+      "id": "symmetric-hull",
+      "lean_fragment": "private noncomputable def WilliamsTorusQuestionSixTarget.vertexValue (m r : ℕ) : ℝ := 1 - (r : ℝ) / (2 * (m : ℝ))\n\nprivate def WilliamsTorusQuestionSixTarget.generators (m : ℕ) : Set (ℝ × ℝ) :=\n  {p | ∃ r : ℕ, WilliamsTorusQuestionSixTarget.allowed m r ∧\n    (p = (WilliamsTorusQuestionSixTarget.vertexValue m r, (WilliamsTorusQuestionSixTarget.vertexValue m r) ^ 2) ∨\n     p = ((WilliamsTorusQuestionSixTarget.vertexValue m r) ^ 2, WilliamsTorusQuestionSixTarget.vertexValue m r))}\n\n\n/-- Williams, Question 6. The same equality is proposed in every dimension at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    WilliamsTorusQuestionSixTarget.grayJohnson m =\n      convexHull ℝ (WilliamsTorusQuestionSixTarget.generators m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathcal P(\\mathcal T^m)=\n\\operatorname{SymConv}\\{(t_{m,r},t_{m,r}^{\\,2})\\mid r\\in A_m\\}?",
+      "id": "region-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    WilliamsTorusQuestionSixTarget.grayJohnson m =\n      convexHull ℝ (WilliamsTorusQuestionSixTarget.generators m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否对每个整数 $m\\ge 2$ 都有\n$$\n\\mathcal P(\\mathcal T^m)=\n\\operatorname{SymConv}\\{(t_{m,r},t_{m,r}^{\\,2})\\mid r\\in A_m\\}?\n$$",
+      "id": "chinese-statement",
+      "lean_fragment": "/-- Williams, Question 6. The same equality is proposed in every dimension at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    WilliamsTorusQuestionSixTarget.grayJohnson m =\n      convexHull ℝ (WilliamsTorusQuestionSixTarget.generators m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3252a2ed0c01501ba519a2d13cfa0b1bd11ff70e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the proposed equality for every dimension at least two. The pinned refutation realizes a balanced probability pair on a four-dimensional torus of side length sixty and separates it from the covering hull, disproving the universal equality.",
+      "credit": "Kada Williams posed Question 6 and his Theorem 5 rules out an independent exact three-cover of the four-dimensional integer grid. Ron Gray and J. Robert Johnson proved the covering-based inclusion. TrureTuring formalized the needed exclusion and combined it with a balanced colouring and a separating inequality.",
+      "motivation": "Balanced colouring makes the one-step survival probabilities agree. Williams asks whether, on discrete tori, the possible two-step probabilities are all accounted for by colourings built from independent exact covers.",
+      "statement": "Fix an integer $m\\ge 2$. For every even integer $n\\ge 4$, let $T_n^m$ be the discrete torus with vertex set $(\\mathbb Z/n\\mathbb Z)^m$. Two vertices are adjacent when they agree in all but one coordinate and differ by $+1$ or $-1$ modulo $n$ in that coordinate. Each vertex has $2m$ distinct neighbours.\n\nA balanced red-blue colouring is a partition of the vertices into sets $R$ and $B$ of equal size. For $C\\in\\{R,B\\}$, start at a vertex chosen uniformly from $C$. At each of two steps, choose uniformly among the neighbours of the current vertex. Let $P_2(C)$ be the probability that both steps land in $C$. Returning to the starting vertex is allowed. The ordered pair is $(P_2(R),P_2(B))$.\n\nLet $\\mathcal T^m$ be the family of tori with the indicated side lengths. Define $\\mathcal P(\\mathcal T^m)\\subseteq\\mathbb R^2$ by putting $(x,y)$ in it exactly when, for every $\\varepsilon>0$, some such $n$ and some balanced colouring of $T_n^m$ satisfy\n$$\n|P_2(R)-x|<\\varepsilon,\\qquad |P_2(B)-y|<\\varepsilon.\n$$\n\nThe grid $\\mathbb Z^m$ has an edge between two vertices when they agree in all but one coordinate and differ by $1$ in absolute value in that coordinate. A subset $S\\subseteq\\mathbb Z^m$ is an independent exact $r$-cover if no two vertices of $S$ are adjacent and every vertex outside $S$ has exactly $r$ neighbours in $S$. Let $A_m$ consist of all integers $0\\le r\\le 2m$ for which such a subset exists, and put $t_{m,r}=1-r/(2m)$. The symmetric convex hull $\\operatorname{SymConv}(E)$ of $E\\subseteq\\mathbb R^2$ is the real convex hull of $E$ together with all points obtained from $E$ by interchanging the coordinates.\n\nIs it true that for every integer $m\\ge 2$,\n$$\n\\mathcal P(\\mathcal T^m)=\n\\operatorname{SymConv}\\{(t_{m,r},t_{m,r}^{\\,2})\\mid r\\in A_m\\}?\n$$",
+      "title": "Williams’s Question on Two-Step Walks on Discrete Tori"
+    },
+    "zh": {
+      "contribution": "冻结目标将等式量化到每个不小于二维的维数。固定上游在边长六十的四维环面上实现一个平衡概率对，并证明该点位于覆盖凸包之外，由此否定全称等式。",
+      "credit": "Kada Williams 提出第六问，并在定理五中排除四维整数网格的独立恰三覆盖。Ron Gray 和 J. Robert Johnson 证明覆盖生成的包含关系。TrureTuring 将所需排除与平衡染色和分离不等式一同形式化。",
+      "motivation": "平衡染色使红蓝两色的一步留色概率相同。Williams 想知道，在离散环面上，独立恰覆盖产生的概率点能否通过交换颜色和取凸组合，给出全部两步概率区域。",
+      "statement": "固定整数 $m\\ge 2$。对每个偶整数 $n\\ge 4$，令 $T_n^m$ 为顶点集 $(\\mathbb Z/n\\mathbb Z)^m$ 上的离散环面。两个顶点相邻，当且仅当它们只有一个坐标不同，且该坐标的差模 $n$ 等于 $+1$ 或 $-1$。每个顶点有 $2m$ 个不同的邻点。\n\n平衡红蓝染色是把顶点划分为等大的红色集合 $R$ 和蓝色集合 $B$。对 $C\\in\\{R,B\\}$，从 $C$ 中均匀选取起点，随后走两步，每一步都从当前顶点的邻点中均匀选取下一点。记两步到达的顶点都在 $C$ 中的概率为 $P_2(C)$。允许回到起点。按先红后蓝的次序记录概率对 $(P_2(R),P_2(B))$。\n\n令 $\\mathcal T^m$ 为上述边长的环面族。定义 $\\mathcal P(\\mathcal T^m)\\subseteq\\mathbb R^2$ 如下。点 $(x,y)$ 属于该集合，当且仅当对每个 $\\varepsilon>0$，都存在一个上述边长 $n$ 和 $T_n^m$ 的一种平衡染色，使得\n$$\n|P_2(R)-x|<\\varepsilon,\\qquad |P_2(B)-y|<\\varepsilon.\n$$\n\n在整数网格 $\\mathbb Z^m$ 中，两个顶点相邻，当且仅当它们只有一个坐标不同，且该坐标差的绝对值为 $1$。如果 $S\\subseteq\\mathbb Z^m$ 内任意两个顶点都不相邻，且 $S$ 外每个顶点恰有 $r$ 个邻点在 $S$ 内，就称 $S$ 为独立恰 $r$-覆盖。令 $A_m$ 包含所有使这类集合存在的整数 $0\\le r\\le 2m$，并令 $t_{m,r}=1-r/(2m)$。对 $E\\subseteq\\mathbb R^2$，其对称凸包 $\\operatorname{SymConv}(E)$ 是把 $E$ 及其中各点交换两个坐标所得的点一并取实凸包。\n\n是否对每个整数 $m\\ge 2$ 都有\n$$\n\\mathcal P(\\mathcal T^m)=\n\\operatorname{SymConv}\\{(t_{m,r},t_{m,r}^{\\,2})\\mid r\\in A_m\\}?\n$$",
+      "title": "威廉斯关于离散环面两步随机游走的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-182034-2511-TwoStepWalkRegionEqualsExactCoverHull",
+  "review_scope": {
+    "boundary_cases": "偶边长四是最小允许环面，两步可返回起点，严格误差仅要求正精度。空集和棋盘类分别使重数零和满度被保留。",
+    "correspondence": {
+      "conclusion": "对每个允许维数，平衡概率区域等于所有允许覆盖重数生成的坐标对称实凸包。",
+      "correspondence": "冻结双语题面与 Lean 的维数、颜色、事件、逼近和覆盖谓词逐项对应。Solution.lean 用固定上游 result 对同一命题给出否定。",
+      "definitions": "Gray–Johnson 的平衡染色、同色两步生存概率、逐坐标逼近区域及对称凸包，与 Williams 所用的整数网格独立恰覆盖一并固定。",
+      "hypotheses": "维数为至少二的自然数，边长为至少四的偶数。染色平衡，起点取自被测色，覆盖重数在零至二倍维数之间。",
+      "reviewer": "site-review-Io2p8wSm9f31a2Ajpc2TbVj_F1e7d-l6BikxniH2Xjw",
+      "scope": "审核 2511 第 3 修订的目标和固定四维否证，并核对原文归功及双语 KaTeX。四维严格包含足以否定全称式。",
+      "source_statement": "Williams arXiv:2612.19418v1 第 5 节第 6 问，PDF 第 10 页。区域记号沿用 Gray–Johnson §5。"
+    },
+    "dependencies": "Williams v1 §1、§2、§4、§5，Gray–Johnson v2 §2、§5，冻结 Target.lean、固定上游证书和站点锁定 KaTeX 0.19.1。",
+    "domains": "维数、边长与覆盖重数是自然数。有限环面是模边长的坐标向量，无限网格是整数坐标向量。概率坐标及凸组合标量取实数。",
+    "nonvacuity": "棋盘染色使区域包含原点，空覆盖和棋盘覆盖给出两个端点。四维边长六十的见证精确实现分离所用概率对。",
+    "preparer": "site-publication-3252a2ed0c01501ba519a2d13cfa0b1bd11ff70e",
+    "reviewer": "site-review-Io2p8wSm9f31a2Ajpc2TbVj_F1e7d-l6BikxniH2Xjw",
+    "source_sha256": "423044ae43725c6b37f31dd854064bae1a2dc15cd0a961eac350f23ab7cc6c17",
+    "target_digest": "619479b06caa7a1ef15f0f49204da080043dd657ef5c881212a6a19ea2221c13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kada Williams"
+    ],
+    "locator": "On Two Questions of Gray and Johnson, Section 5, Question 6, page 10",
+    "path": "README.md",
+    "prior_credit": "Williams proposed Question 6 and Theorem 5 already excludes an independent exact three-cover in dimension four. Gray and Johnson proved the covering-based inclusion. Trureturing formalized the obstruction and the balanced coloring and separation that disprove the equality. Williams 提出第六问，并在定理五中已排除四维独立恰三覆盖。Gray 与 Johnson 证明覆盖生成的包含关系。Trureturing 将此限制与四维平衡染色及分离论证一同形式化，否证了等式。",
+    "revision": "3252a2ed0c01501ba519a2d13cfa0b1bd11ff70e",
+    "sha256": "423044ae43725c6b37f31dd854064bae1a2dc15cd0a961eac350f23ab7cc6c17"
+  },
+  "source_digest": "423044ae43725c6b37f31dd854064bae1a2dc15cd0a961eac350f23ab7cc6c17",
+  "sources": {
+    "README.md": {
+      "sha256": "423044ae43725c6b37f31dd854064bae1a2dc15cd0a961eac350f23ab7cc6c17"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.CharP.Lemmas\nimport Mathlib.Algebra.Module.LinearMap.End\nimport Mathlib.Algebra.MonoidAlgebra.Basic\nimport Mathlib.Algebra.Ring.Periodic\nimport Mathlib.Analysis.Convex.Hull\nimport Mathlib.Data.ZMod.Basic\nimport Mathlib.GroupTheory.Index\nimport Mathlib.Tactic\n\n\nopen scoped BigOperators\n\n\n/-- Coordinate changes by one, with every other coordinate fixed. -/\nprivate def WilliamsTorusQuestionSixTarget.gridAdjacent {m : ℕ} (x y : Fin m → ℤ) : Prop :=\n  ∃ i : Fin m, (y i = x i + 1 ∨ y i = x i - 1) ∧ ∀ j ≠ i, y j = x j\n\nprivate def WilliamsTorusQuestionSixTarget.independentExactCover (m r : ℕ) (C : Set (Fin m → ℤ)) : Prop :=\n  (∀ ⦃x y : Fin m → ℤ⦄, x ∈ C → y ∈ C → ¬ WilliamsTorusQuestionSixTarget.gridAdjacent x y) ∧\n  (∀ x ∉ C, Nat.card {y : Fin m → ℤ // WilliamsTorusQuestionSixTarget.gridAdjacent x y ∧ y ∈ C} = r)\n\n\nprivate def WilliamsTorusQuestionSixTarget.indicator (b color : Bool) : ℕ := if color = b then 1 else 0\n\nprivate def WilliamsTorusQuestionSixTarget.population {V : Type*} [Fintype V] (color : V → Bool) (b : Bool) : ℕ :=\n  ∑ v, WilliamsTorusQuestionSixTarget.indicator b (color v)\n\nprivate def WilliamsTorusQuestionSixTarget.walkCount {V D : Type*} [Fintype V] [Fintype D] [Add V] (moves : D → V)\n    (color : V → Bool) (b : Bool) : ℕ :=\n  ∑ v, ∑ i, ∑ j, WilliamsTorusQuestionSixTarget.indicator b (color v) * WilliamsTorusQuestionSixTarget.indicator b (color (v + moves i)) *\n    WilliamsTorusQuestionSixTarget.indicator b (color (v + moves i + moves j))\n\n\nprivate abbrev WilliamsTorusQuestionSixTarget.Torus (m n : ℕ) := Fin m → ZMod n\nprivate abbrev WilliamsTorusQuestionSixTarget.Direction (m : ℕ) := Fin m × Bool\n\n-- Each of the 2m directions selects one neighbor on a torus of side at least four.\nprivate def WilliamsTorusQuestionSixTarget.move {m n : ℕ} (d : WilliamsTorusQuestionSixTarget.Direction m) (j : Fin m) : ZMod n :=\n  if j = d.1 then (if d.2 then 1 else -1) else 0\n\nprivate noncomputable def WilliamsTorusQuestionSixTarget.survival {m n : ℕ} [NeZero n] (color : WilliamsTorusQuestionSixTarget.Torus m n → Bool)\n    (b : Bool) : ℝ :=\n  (WilliamsTorusQuestionSixTarget.walkCount (WilliamsTorusQuestionSixTarget.move (m := m) (n := n)) color b : ℝ) /\n    ((2 * (m : ℝ)) ^ 2 * (WilliamsTorusQuestionSixTarget.population color b : ℝ))\n\nprivate def WilliamsTorusQuestionSixTarget.balanced {m n : ℕ} [NeZero n] (color : WilliamsTorusQuestionSixTarget.Torus m n → Bool) : Prop :=\n  WilliamsTorusQuestionSixTarget.population color true = WilliamsTorusQuestionSixTarget.population color false\n\n-- Gray–Johnson's criterion uses coordinatewise approximation by balanced colorings.\nprivate def WilliamsTorusQuestionSixTarget.grayJohnson (m : ℕ) : Set (ℝ × ℝ) :=\n  {p | ∀ ε : ℝ, 0 < ε →\n    ∃ (n : ℕ) (_ : 4 ≤ n) (_ : 2 ∣ n) (hn : NeZero n)\n        (color : WilliamsTorusQuestionSixTarget.Torus m n → Bool),\n      @WilliamsTorusQuestionSixTarget.balanced m n hn color ∧\n      |@WilliamsTorusQuestionSixTarget.survival m n hn color true - p.1| < ε ∧\n      |@WilliamsTorusQuestionSixTarget.survival m n hn color false - p.2| < ε}\n\nprivate def WilliamsTorusQuestionSixTarget.allowed (m r : ℕ) : Prop :=\n  r ≤ 2 * m ∧ ∃ C, WilliamsTorusQuestionSixTarget.independentExactCover m r C\n\nprivate noncomputable def WilliamsTorusQuestionSixTarget.vertexValue (m r : ℕ) : ℝ := 1 - (r : ℝ) / (2 * (m : ℝ))\n\nprivate def WilliamsTorusQuestionSixTarget.generators (m : ℕ) : Set (ℝ × ℝ) :=\n  {p | ∃ r : ℕ, WilliamsTorusQuestionSixTarget.allowed m r ∧\n    (p = (WilliamsTorusQuestionSixTarget.vertexValue m r, (WilliamsTorusQuestionSixTarget.vertexValue m r) ^ 2) ∨\n     p = ((WilliamsTorusQuestionSixTarget.vertexValue m r) ^ 2, WilliamsTorusQuestionSixTarget.vertexValue m r))}\n\n\n/-- Williams, Question 6. The same equality is proposed in every dimension at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 2 ≤ m →\n    WilliamsTorusQuestionSixTarget.grayJohnson m =\n      convexHull ℝ (WilliamsTorusQuestionSixTarget.generators m)\n",
+    "state": "preparing",
+    "target_digest": "619479b06caa7a1ef15f0f49204da080043dd657ef5c881212a6a19ea2221c13"
+  },
+  "target_id": "proposition"
+}
