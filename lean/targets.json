@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "619479b06caa7a1ef15f0f49204da080043dd657ef5c881212a6a19ea2221c13",
       "source": {
-        "revision": "0474ef5422604b728b556fa6934fb12ee6fdadf8",
+        "revision": "3252a2ed0c01501ba519a2d13cfa0b1bd11ff70e",
         "path": "README.md",
-        "sha256": "4f0dddbc4aa0198132dac967f8f4855bec52cbf1045736466a24ebdf093f2e94",
+        "sha256": "423044ae43725c6b37f31dd854064bae1a2dc15cd0a961eac350f23ab7cc6c17",
         "authors": [
           "Kada Williams"
         ],
