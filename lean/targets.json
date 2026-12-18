@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "619479b06caa7a1ef15f0f49204da080043dd657ef5c881212a6a19ea2221c13",
-      "source": {
-        "revision": "3252a2ed0c01501ba519a2d13cfa0b1bd11ff70e",
-        "path": "README.md",
-        "sha256": "423044ae43725c6b37f31dd854064bae1a2dc15cd0a961eac350f23ab7cc6c17",
-        "authors": [
-          "Kada Williams"
-        ],
-        "locator": "On Two Questions of Gray and Johnson, Section 5, Question 6, page 10",
-        "prior_credit": "Williams proposed Question 6 and Theorem 5 already excludes an independent exact three-cover in dimension four. Gray and Johnson proved the covering-based inclusion. Trureturing formalized the obstruction and the balanced coloring and separation that disprove the equality. Williams 提出第六问，并在定理五中已排除四维独立恰三覆盖。Gray 与 Johnson 证明覆盖生成的包含关系。Trureturing 将此限制与四维平衡染色及分离论证一同形式化，否证了等式。"
-      },
       "reading": {
         "en": {
           "statement": "Fix an integer $m\\ge 2$. For every even integer $n\\ge 4$, let $T_n^m$ be the discrete torus with vertex set $(\\mathbb Z/n\\mathbb Z)^m$. Two vertices are adjacent when they agree in all but one coordinate and differ by $+1$ or $-1$ modulo $n$ in that coordinate. Each vertex has $2m$ distinct neighbours.\n\nA balanced red-blue colouring is a partition of the vertices into sets $R$ and $B$ of equal size. For $C\\in\\{R,B\\}$, start at a vertex chosen uniformly from $C$. At each of two steps, choose uniformly among the neighbours of the current vertex. Let $P_2(C)$ be the probability that both steps land in $C$. Returning to the starting vertex is allowed. The ordered pair is $(P_2(R),P_2(B))$.\n\nLet $\\mathcal T^m$ be the family of tori with the indicated side lengths. Define $\\mathcal P(\\mathcal T^m)\\subseteq\\mathbb R^2$ by putting $(x,y)$ in it exactly when, for every $\\varepsilon>0$, some such $n$ and some balanced colouring of $T_n^m$ satisfy\n$$\n|P_2(R)-x|<\\varepsilon,\\qquad |P_2(B)-y|<\\varepsilon.\n$$\n\nThe grid $\\mathbb Z^m$ has an edge between two vertices when they agree in all but one coordinate and differ by $1$ in absolute value in that coordinate. A subset $S\\subseteq\\mathbb Z^m$ is an independent exact $r$-cover if no two vertices of $S$ are adjacent and every vertex outside $S$ has exactly $r$ neighbours in $S$. Let $A_m$ consist of all integers $0\\le r\\le 2m$ for which such a subset exists, and put $t_{m,r}=1-r/(2m)$. The symmetric convex hull $\\operatorname{SymConv}(E)$ of $E\\subseteq\\mathbb R^2$ is the real convex hull of $E$ together with all points obtained from $E$ by interchanging the coordinates.\n\nIs it true that for every integer $m\\ge 2$,\n$$\n\\mathcal P(\\mathcal T^m)=\n\\operatorname{SymConv}\\{(t_{m,r},t_{m,r}^{\\,2})\\mid r\\in A_m\\}?\n$$",
@@ -35,7 +23,43 @@
           "title": "威廉斯关于离散环面两步随机游走的问题",
           "value": "形式化题面明确了环面概率区域的含义，并将所提等式量化到每个不小于二维的维数。固定上游证书由此用四维反例否证整道题的命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "偶边长四是最小允许环面，两步可返回起点，严格误差仅要求正精度。空集和棋盘类分别使重数零和满度被保留。",
+        "correspondence": {
+          "conclusion": "对每个允许维数，平衡概率区域等于所有允许覆盖重数生成的坐标对称实凸包。",
+          "correspondence": "冻结双语题面与 Lean 的维数、颜色、事件、逼近和覆盖谓词逐项对应。Solution.lean 用固定上游 result 对同一命题给出否定。",
+          "definitions": "Gray–Johnson 的平衡染色、同色两步生存概率、逐坐标逼近区域及对称凸包，与 Williams 所用的整数网格独立恰覆盖一并固定。",
+          "hypotheses": "维数为至少二的自然数，边长为至少四的偶数。染色平衡，起点取自被测色，覆盖重数在零至二倍维数之间。",
+          "reviewer": "site-review-Io2p8wSm9f31a2Ajpc2TbVj_F1e7d-l6BikxniH2Xjw",
+          "scope": "审核 2511 第 3 修订的目标和固定四维否证，并核对原文归功及双语 KaTeX。四维严格包含足以否定全称式。",
+          "source_statement": "Williams arXiv:2612.19418v1 第 5 节第 6 问，PDF 第 10 页。区域记号沿用 Gray–Johnson §5。"
+        },
+        "dependencies": "Williams v1 §1、§2、§4、§5，Gray–Johnson v2 §2、§5，冻结 Target.lean、固定上游证书和站点锁定 KaTeX 0.19.1。",
+        "domains": "维数、边长与覆盖重数是自然数。有限环面是模边长的坐标向量，无限网格是整数坐标向量。概率坐标及凸组合标量取实数。",
+        "evidence": {
+          "audit_sha256": "e09593de61ea12b7829b895dea0ff24068c8c0103c582ad0bca5ffe855c5c741",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b9226259a91e98fa4e46281f3c2841741a5220424b70fe39c38e1663a376b06"
+        },
+        "nonvacuity": "棋盘染色使区域包含原点，空覆盖和棋盘覆盖给出两个端点。四维边长六十的见证精确实现分离所用概率对。",
+        "preparer": "site-publication-3252a2ed0c01501ba519a2d13cfa0b1bd11ff70e",
+        "reviewer": "site-review-Io2p8wSm9f31a2Ajpc2TbVj_F1e7d-l6BikxniH2Xjw",
+        "source_sha256": "423044ae43725c6b37f31dd854064bae1a2dc15cd0a961eac350f23ab7cc6c17",
+        "target_digest": "619479b06caa7a1ef15f0f49204da080043dd657ef5c881212a6a19ea2221c13"
+      },
+      "source": {
+        "authors": [
+          "Kada Williams"
+        ],
+        "locator": "On Two Questions of Gray and Johnson, Section 5, Question 6, page 10",
+        "path": "README.md",
+        "prior_credit": "Williams proposed Question 6 and Theorem 5 already excludes an independent exact three-cover in dimension four. Gray and Johnson proved the covering-based inclusion. Trureturing formalized the obstruction and the balanced coloring and separation that disprove the equality. Williams 提出第六问，并在定理五中已排除四维独立恰三覆盖。Gray 与 Johnson 证明覆盖生成的包含关系。Trureturing 将此限制与四维平衡染色及分离论证一同形式化，否证了等式。",
+        "revision": "3252a2ed0c01501ba519a2d13cfa0b1bd11ff70e",
+        "sha256": "423044ae43725c6b37f31dd854064bae1a2dc15cd0a961eac350f23ab7cc6c17"
+      },
+      "state": "ready",
+      "target_digest": "619479b06caa7a1ef15f0f49204da080043dd657ef5c881212a6a19ea2221c13"
     }
   }
 }
